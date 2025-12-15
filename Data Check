@@ -1,0 +1,32 @@
+#gather different data from two lists
+
+def info_check():
+  print("""Hello! Welcome to the data checker!
+  Enter in one set of data and then enter in another!
+  It will show the differences between the two sets.
+  If you need to end the program enter in 'End' for the first input and 'Program' for the second""")
+  info_1 = []
+  info_2 = [] 
+  counter = 0
+  while True:
+    try:
+      info_input1 = input("Enter in some data here: ")
+      info_input2 = input("""Enter in some data in here as well to compare the two: """)
+      info_1.append(info_input1)
+      info_2.append(info_input2)
+    except:
+      if info_input1 == "" and info_input2 == "":
+        raise ValueError
+        continue
+    if info_1[counter] == info_2[counter] and info_1[counter] != "" and info_2 != "":
+      print("This data is the same")
+    elif info_1[counter] != info_2[counter]:
+      print(f"""
+      First: {info_1[counter]} , Second: {info_2[counter]}
+      """)
+      counter += 1
+      print(info_1, info_2)
+    elif info_input1 == "End" and info_input2 == "Program":
+      break
+  return info_1, info_2
+info_check()
